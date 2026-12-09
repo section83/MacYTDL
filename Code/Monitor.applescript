@@ -310,14 +310,7 @@ on run {downloadsFolder_Path_monitor, MacYTDL_preferences_path_monitor, YTDL_Tim
 			set DL_description_monitor to "Yes"
 		end if
 		
-		-- *****************************************
-		set path_to_monitor to (path to me) as string -- <= Duplicates line of code at beginning of this script except "string" instead of "text"
-		-- *****************************************
-		
-		-- Make quoted forms of variables so they are passed corectly into the Adviser shell script
-		set path_to_scripts to text 1 thru -15 of path_to_monitor
-		-- set myAdviserScriptAsString to quoted form of POSIX path of (path_to_scripts & "adviser.scpt")
-		set myAdviserScriptAsString to quoted form of POSIX path of (path_to_scripts & "adviser.scptd")
+		set adviserPath to quoted form of POSIX path of (pathToBundleShort & "Contents:Resources:Script Libraries:adviser.scptd")
 		
 		set download_filename_monitor_quoted to quoted form of download_filename_monitor
 		set download_filename_new_monitor to quoted form of download_filename_new_monitor
@@ -326,11 +319,9 @@ on run {downloadsFolder_Path_monitor, MacYTDL_preferences_path_monitor, YTDL_Tim
 		set MacYTDL_preferences_path_monitor_quoted to quoted form of MacYTDL_preferences_path_monitor
 		set adviser_params to monitor_pid & " " & youtubedl_pid & " " & MacYTDL_custom_icon_file_not_posix_monitor_quoted & " " & MacYTDL_preferences_path_monitor_quoted & " " & YTDL_log_file_monitor_quoted & " " & downloadsFolder_Path_monitor_quoted & " " & diag_Title_quoted_monitor & " " & DL_description_monitor & " " & is_Livestream_Flag_monitor & " " & download_filename_monitor_quoted & " " & download_filename_new_monitor & " " & download_filename_new_monitor_plain_quoted & " " & YTDL_simulate_log_monitor_quoted & " " & ADL_Clear_Batch
 		
-		-- Production call to Adviser
-		set adviser_pid to do shell script "osascript -s s " & myAdviserScriptAsString & " " & adviser_params & " " & " > /dev/null 2> /dev/null & echo $!"
-		
-		-- Test call to Adviser - often not useful
-		-- set adviser_pid to do shell script "osascript -s s " & myAdviserScriptAsString & " " & adviser_params & " " & " echo $!"
+		-- Load the Adviser without writing its runtime state back into the signed app bundle.
+		set adviserLoader to "on run argv" & linefeed & "set adviserScript to load script (POSIX file (item 1 of argv))" & linefeed & "return run script adviserScript with parameters (rest of argv)" & linefeed & "end run"
+		set adviser_pid to do shell script "/usr/bin/osascript -s s -e " & quoted form of adviserLoader & " -- " & adviserPath & " " & quoted form of pathToBundleShort & " " & adviser_params & " > /dev/null 2> /dev/null & echo $!"
 		
 		-- Set text for localization
 		set theProgressLabel to localized string "Progress:" in bundle file pathToBundleShort from table "MacYTDL"
