@@ -10,7 +10,7 @@ use scripting additions
 
 -- This script provides an Adviser for each video file download requested by user in Main Dialog - it is called by monitor.scpt
 
-on run {monitor_pid, youtubedl_pid, MacYTDL_custom_icon_file_not_posix_monitor, MacYTDL_preferences_path_monitor, YTDL_log_file_monitor, downloadsFolder_Path_monitor, diag_Title_quoted_monitor, DL_description_monitor, is_Livestream_Flag_monitor, download_filename_monitor, download_filename_new_monitor, download_filename_new_monitor_plain, YTDL_simulate_log_monitor, ADL_Clear_Batch}
+on run {pathToBundleShort, monitor_pid, youtubedl_pid, MacYTDL_custom_icon_file_not_posix_monitor, MacYTDL_preferences_path_monitor, YTDL_log_file_monitor, downloadsFolder_Path_monitor, diag_Title_quoted_monitor, DL_description_monitor, is_Livestream_Flag_monitor, download_filename_monitor, download_filename_new_monitor, download_filename_new_monitor_plain, YTDL_simulate_log_monitor, ADL_Clear_Batch}
 	
 	--	try
 	
@@ -24,10 +24,6 @@ on run {monitor_pid, youtubedl_pid, MacYTDL_custom_icon_file_not_posix_monitor, 
 	
 	--	display dialog "Sorting out filename variables" & return & "download_filename_monitor: " & download_filename_monitor & return & "download_filename_new_monitor: " & download_filename_new_monitor & return & "download_filename_new_monitor_plain: " & return & download_filename_new_monitor_plain
 	
-	-- Set variable to contain path to MacYTDL bundle - to enable localized text and Alerter tool to be found
-	set pathToBundle to (path to me) as text
-	--	set pathToBundleShort to text 1 thru -40 of pathToBundle
-	set pathToBundleShort to text 1 thru -51 of pathToBundle
 	set alerterPath to quoted form of (POSIX path of (pathToBundleShort & "Contents:Resources:"))
 	
 	
